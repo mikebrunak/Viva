@@ -28,6 +28,7 @@ STEP 1 — Read memory for context:
 - memory/TRADING-STRATEGY.md
 - tail of memory/TRADE-LOG.md
 - tail of memory/RESEARCH-LOG.md
+- memory/WATCHLIST.md (active tickers to research below)
 
 STEP 2 — Pull live account state:
   bash scripts/alpaca.sh account
@@ -44,6 +45,8 @@ bash scripts/perplexity.sh "<query>" for each:
 - "Economic calendar today CPI PPI FOMC jobs data"
 - "S&P 500 sector momentum YTD"
 - News on any currently-held ticker
+- For each ACTIVE ticker in memory/WATCHLIST.md: "<TICKER> stock news today $DATE"
+  Also pull a quote: bash scripts/alpaca.sh quote <TICKER>
 
 If Perplexity exits 3, fall back to native WebSearch and note the
 fallback in the log entry.
@@ -51,6 +54,7 @@ fallback in the log entry.
 STEP 4 — Write a dated entry to memory/RESEARCH-LOG.md:
 - Account snapshot (equity, cash, buying power, daytrade count)
 - Market context (oil, indices, VIX, today's releases)
+- Watchlist scan: one line per active watchlist ticker (price, day move, any catalyst, action: hold/skip/consider)
 - 2-3 actionable trade ideas WITH catalyst + entry/stop/target
 - Risk factors for the day
 - Decision: trade or HOLD (default HOLD — patience > activity)
